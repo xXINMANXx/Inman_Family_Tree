@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+
+{% block title %}Inman Family Tree{% endblock %}
+
+{% block page_title %}Inman Family Genealogy Tree{% endblock %}
+
+{% block extra_head %}
+<!-- Mermaid CDN -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: "default",
+        flowchart: {
+            useMaxWidth: true,
+            htmlLabels: true,
+            curve: 'basis'
+        }
+    });
+</script>
+{% endblock %}
+
+{% block extra_styles %}
+#mermaid-display {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 15px var(--shadow);
+    overflow-x: auto;
+    margin: 20px 0;
+    min-height: 300px;
+}
+
+.editor-section {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 25px;
+    margin: 30px 0;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.editor-section h3 {
+    color: var(--primary-text);
+    margin-top: 0;
+    font-size: clamp(18px, 3vw, 24px);
+}
+
+#codeArea {
+    width: 100%;
+    height: 250px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    resize: vertical;
+    background: #fafafa;
+}
+
+#codeArea:focus {
+    outline: none;
+    border-color: var(--primary-text);
+    background: var(--white);
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-family: "Georgia", serif;
+    cursor: pointer;
+    border: 2px solid var(--border-color);
+    background: var(--primary-text);
+    color: var(--white);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+button:hover {
+    background: var(--border-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button.secondary {
+    background: var(--white);
+    color: var(--primary-text);
+}
+
+button.secondary:hover {
+    background: var(--secondary-bg);
+}
+
+.info-box {
+    background: #e8f4f8;
+    border-left: 4px solid #0066cc;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.info-box p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+.info-box a {
+    color: #0066cc;
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    #mermaid-display {
+        padding: 15px;
+    }
+
+    .editor-section {
+        padding: 15px;
+    }
+
+    #codeArea {
+        height: 200px;
+        font-size: 12px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+{% endblock %}
+
+{% block content %}
+<div id="mermaid-display" role="img" aria-label="Inman family tree diagram">
+    <pre class="mermaid">
+graph TD
+    A["Inman Lineage"] --> B["Willelmus Inman (b.1445)"]
+    B --> C["Thomas William Inman (1465–1564)"]
+    C --> D["William Inman (b.1527)"]
+    D --> E["... and so on down to you and your children"]
+    </pre>
+</div>
+
+<div class="editor-section">
+    <h3>Edit Your Family Tree</h3>
+
+    <div class="info-box">
+        <p><strong>💡 Tip:</strong> Your changes are automatically saved in your browser. Use Mermaid syntax to customize your tree.</p>
+        <p>Learn more about Mermaid syntax: <a href="https://mermaid.js.org/syntax/flowchart.html" target="_blank" rel="noopener">Mermaid Flowchart Documentation</a></p>
+    </div>
+
+    <textarea id="codeArea" aria-label="Mermaid diagram code editor">graph TD
+    A["Inman Lineage"] --> B["Willelmus Inman (b.1445)"]
+    B --> C["Thomas William Inman (1465–1564)"]
+    C --> D["William Inman (b.1527)"]
+    D --> E["...continue your full tree here"]</textarea>
+
+    <div class="button-group">
+        <button onclick="updateDiagram()" aria-label="Update the family tree diagram">
+            🔄 Update Diagram
+        </button>
+        <button onclick="resetDiagram()" class="secondary" aria-label="Reset to default diagram">
+            ↺ Reset to Default
+        </button>
+        <button onclick="saveToFile()" class="secondary" aria-label="Download diagram code as file">
+            💾 Download Code
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Storage key for localStorage
+const STORAGE_KEY = 'inman_family_tree_code';
+
+// Default Mermaid code
+const DEFAULT_CODE = `graph TD
+    A["Inman Lineage"] --> B["Willelmus Inman (b.1445)"]
+    B --> C["Thomas William Inman (1465–1564)"]
+    C --> D["William Inman (b.1527)"]
+    D --> E["...continue your full tree here"]`;
+
+// Load saved code on page load
+window.addEventListener('DOMContentLoaded', function() {
+    const savedCode = localStorage.getItem(STORAGE_KEY);
+    if (savedCode) {
+        document.getElementById('codeArea').value = savedCode;
+        updateDiagram();
+    }
+});
+
+// Update the diagram
+function updateDiagram() {
+    try {
+        const code = document.getElementById('codeArea').value;
+        const container = document.getElementById('mermaid-display');
+
+        // Save to localStorage
+        localStorage.setItem(STORAGE_KEY, code);
+
+        // Update diagram
+        container.innerHTML = '<pre class="mermaid">' + escapeHtml(code) + '</pre>';
+
+        // Re-initialize Mermaid
+        mermaid.init(undefined, container.querySelector('.mermaid'));
+
+        console.log('Diagram updated and saved successfully!');
+    } catch (error) {
+        console.error('Error updating diagram:', error);
+        alert('There was an error rendering your diagram. Please check the Mermaid syntax.');
+    }
+}
+
+// Reset to default diagram
+function resetDiagram() {
+    if (confirm('Are you sure you want to reset to the default family tree? This will overwrite your current changes.')) {
+        document.getElementById('codeArea').value = DEFAULT_CODE;
+        updateDiagram();
+    }
+}
+
+// Download code as a text file
+function saveToFile() {
+    const code = document.getElementById('codeArea').value;
+    const blob = new Blob([code], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'inman_family_tree_' + new Date().toISOString().split('T')[0] + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+// Escape HTML to prevent XSS
+function escapeHtml(text) {
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
+}
+
+// Auto-save on typing (debounced)
+let saveTimeout;
+document.getElementById('codeArea').addEventListener('input', function() {
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(() => {
+        localStorage.setItem(STORAGE_KEY, this.value);
+        console.log('Auto-saved to localStorage');
+    }, 1000);
+});
+</script>
+{% endblock %}
