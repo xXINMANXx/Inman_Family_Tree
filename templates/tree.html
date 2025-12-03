@@ -47,10 +47,10 @@
 
 #codeArea {
     width: 100%;
-    height: 250px;
+    height: 400px;
     padding: 15px;
     font-family: 'Courier New', monospace;
-    font-size: 14px;
+    font-size: 13px;
     border: 2px solid var(--border-color);
     border-radius: 6px;
     resize: vertical;
@@ -131,8 +131,8 @@ button.secondary:hover {
     }
 
     #codeArea {
-        height: 200px;
-        font-size: 12px;
+        height: 300px;
+        font-size: 11px;
     }
 
     .button-group {
@@ -149,10 +149,136 @@ button.secondary:hover {
 <div id="mermaid-display" role="img" aria-label="Inman family tree diagram">
     <pre class="mermaid">
 graph TD
-    A["Inman Lineage"] --> B["Willelmus Inman (b.1445)"]
-    B --> C["Thomas William Inman (1465–1564)"]
-    C --> D["William Inman (b.1527)"]
-    D --> E["... and so on down to you and your children"]
+
+%% ========= STYLES =========
+classDef england fill:#d9e8ff,stroke:#1d3f72,stroke-width:2px,color:#000;
+classDef colonial fill:#ffeccb,stroke:#8b5a00,stroke-width:2px,color:#000;
+classDef frontier fill:#def7d9,stroke:#2f6f2f,stroke-width:2px,color:#000;
+classDef modern fill:#ffe3f2,stroke:#8a004f,stroke-width:2px,color:#000;
+classDef spouse fill:#f7dde5,stroke:#8a2a4c,stroke-width:1.5px,color:#000,font-size:10px;
+
+%% ========= DIRECT ANCESTORS =========
+
+W1445["Willelmus (William) Inman (b.1445)
+B: England
+D: Unknown"]:::england
+
+T1465["Thomas William Inman (1465–1564)
+B: Lincolnshire, England
+D: Lincolnshire, England"]:::england
+
+CATH["Catherine Welton of York (d.1507)
+B: York, Yorkshire
+D: York, 1507"]:::spouse
+
+W1527["William Inman (b.1527)
+B: Yorkshire, England
+D: England (place unknown)"]:::england
+
+R1539["Robert Inman (1539–1568)
+B: Yorkshire, England
+D: Yorkshire, England"]:::england
+
+W1568["William Inman DD (1568–1614)
+B: Pateley Bridge, Yorkshire
+D: Yorkshire, England"]:::england
+
+RB1584["Robert 'Bold Robin' Inman (1584–1662)
+B: Fellbeck, Yorkshire
+D: Bowthwaite, Nidderdale, Yorkshire"]:::england
+
+ISA["Isabella Roberti Armytage
+B: Yorkshire
+D: Yorkshire"]:::spouse
+
+W1613["William Inman (b.1613 – ?)
+Immigrant to American Colonies
+B: Yorkshire, England
+D: American Colonies (exact place unknown)"]:::england
+
+EZ1727["Ezekiel 'John' Inman (c.1727–1791)
+B: VA/NC Frontier, Colonies
+D: Rockbridge County, Virginia, USA"]:::colonial
+
+E1750["Elisha 'Benjamin Elisha' Inman Sr (c.1750–1815)
+B: Bedford County, Virginia, USA
+D: Knox/Whitley County, Kentucky, USA"]:::frontier
+
+E1777["Elisha Inman Jr (1777–1851)
+B: Bedford County, Virginia, USA
+D: Whitley County, Kentucky, USA"]:::frontier
+
+E1816["Elijah Inman (1816–1874)
+B: Knox County, Kentucky, USA
+D: Whitley County, Kentucky, USA"]:::frontier
+
+J1864["Joseph Franklin Inman (1864–1952)
+B: Whitley County, Kentucky, USA
+D: Whitley County, Kentucky, USA"]:::frontier
+
+MARY["Mary 'Polly' Hamblin
+Wife of Joseph Franklin"]:::spouse
+
+J1895["Jackson Franklin 'Jack Frank' Inman Sr (1895–1971)
+B: Williamsburg, Whitley County, Kentucky, USA
+D: Houston, Harris County, Texas, USA"]:::modern
+
+VERNA["Verna Ruth Russell
+Wife of Jack Frank Inman Sr"]:::spouse
+
+C1928["Charles Willard Inman (1928–1955)
+B: Lawrence, Van Buren County, Michigan, USA
+D: Houston, Harris County, Texas, USA"]:::modern
+
+HAZEL["Hazel Opal McDaniel
+Wife of Charles Willard Inman"]:::spouse
+
+M1950["Michael Charles Inman Sr (1950–2022)
+B: Houston, Texas, USA
+D: Johnson City, Texas, USA"]:::modern
+
+DIANE["Diane Louise Engelbracht
+Wife of Michael Sr
+B: Louisiana, USA"]:::spouse
+
+M1970["Michael Charles Inman Jr (b.1970)
+B: Houston, Texas, USA"]:::modern
+
+COREY["Corey Wayne Inman (b.1993)
+B: San Antonio, Texas, USA"]:::modern
+
+AUDREY["Audrey Nicole Inman (b.2003)
+B: San Antonio, Texas, USA"]:::modern
+
+JACK2005["Jack Michael Inman (b.2005)
+B: San Antonio, Texas, USA"]:::modern
+
+%% ========= SPOUSES HORIZONTALLY TO THE LEFT =========
+
+CATH --- T1465
+ISA --- RB1584
+MARY --- J1864
+VERNA --- J1895
+HAZEL --- C1928
+DIANE --- M1950
+
+%% ========= CLEAN DIRECT PATERNAL LINE =========
+
+W1445 --> T1465 --> W1527 --> R1539 --> W1568 --> RB1584 --> W1613 --> EZ1727 --> E1750 --> E1777 --> E1816 --> J1864 --> J1895 --> C1928 --> M1950 --> M1970
+
+%% ========= CHILDREN OF MICHAEL JR =========
+
+M1970 --> COREY
+M1970 --> AUDREY
+M1970 --> JACK2005
+
+%% ========= CLASS ASSIGNMENTS =========
+
+class W1445,T1465,W1527,R1539,W1568,RB1584,W1613 england;
+class EZ1727 colonial;
+class E1750,E1777,E1816,J1864 frontier;
+class J1895,C1928,M1950,M1970,COREY,AUDREY,JACK2005 modern;
+class CATH,ISA,MARY,VERNA,HAZEL,DIANE spouse;
     </pre>
 </div>
 
@@ -165,10 +291,136 @@ graph TD
     </div>
 
     <textarea id="codeArea" aria-label="Mermaid diagram code editor">graph TD
-    A["Inman Lineage"] --> B["Willelmus Inman (b.1445)"]
-    B --> C["Thomas William Inman (1465–1564)"]
-    C --> D["William Inman (b.1527)"]
-    D --> E["...continue your full tree here"]</textarea>
+
+%% ========= STYLES =========
+classDef england fill:#d9e8ff,stroke:#1d3f72,stroke-width:2px,color:#000;
+classDef colonial fill:#ffeccb,stroke:#8b5a00,stroke-width:2px,color:#000;
+classDef frontier fill:#def7d9,stroke:#2f6f2f,stroke-width:2px,color:#000;
+classDef modern fill:#ffe3f2,stroke:#8a004f,stroke-width:2px,color:#000;
+classDef spouse fill:#f7dde5,stroke:#8a2a4c,stroke-width:1.5px,color:#000,font-size:10px;
+
+%% ========= DIRECT ANCESTORS =========
+
+W1445["Willelmus (William) Inman (b.1445)
+B: England
+D: Unknown"]:::england
+
+T1465["Thomas William Inman (1465–1564)
+B: Lincolnshire, England
+D: Lincolnshire, England"]:::england
+
+CATH["Catherine Welton of York (d.1507)
+B: York, Yorkshire
+D: York, 1507"]:::spouse
+
+W1527["William Inman (b.1527)
+B: Yorkshire, England
+D: England (place unknown)"]:::england
+
+R1539["Robert Inman (1539–1568)
+B: Yorkshire, England
+D: Yorkshire, England"]:::england
+
+W1568["William Inman DD (1568–1614)
+B: Pateley Bridge, Yorkshire
+D: Yorkshire, England"]:::england
+
+RB1584["Robert 'Bold Robin' Inman (1584–1662)
+B: Fellbeck, Yorkshire
+D: Bowthwaite, Nidderdale, Yorkshire"]:::england
+
+ISA["Isabella Roberti Armytage
+B: Yorkshire
+D: Yorkshire"]:::spouse
+
+W1613["William Inman (b.1613 – ?)
+Immigrant to American Colonies
+B: Yorkshire, England
+D: American Colonies (exact place unknown)"]:::england
+
+EZ1727["Ezekiel 'John' Inman (c.1727–1791)
+B: VA/NC Frontier, Colonies
+D: Rockbridge County, Virginia, USA"]:::colonial
+
+E1750["Elisha 'Benjamin Elisha' Inman Sr (c.1750–1815)
+B: Bedford County, Virginia, USA
+D: Knox/Whitley County, Kentucky, USA"]:::frontier
+
+E1777["Elisha Inman Jr (1777–1851)
+B: Bedford County, Virginia, USA
+D: Whitley County, Kentucky, USA"]:::frontier
+
+E1816["Elijah Inman (1816–1874)
+B: Knox County, Kentucky, USA
+D: Whitley County, Kentucky, USA"]:::frontier
+
+J1864["Joseph Franklin Inman (1864–1952)
+B: Whitley County, Kentucky, USA
+D: Whitley County, Kentucky, USA"]:::frontier
+
+MARY["Mary 'Polly' Hamblin
+Wife of Joseph Franklin"]:::spouse
+
+J1895["Jackson Franklin 'Jack Frank' Inman Sr (1895–1971)
+B: Williamsburg, Whitley County, Kentucky, USA
+D: Houston, Harris County, Texas, USA"]:::modern
+
+VERNA["Verna Ruth Russell
+Wife of Jack Frank Inman Sr"]:::spouse
+
+C1928["Charles Willard Inman (1928–1955)
+B: Lawrence, Van Buren County, Michigan, USA
+D: Houston, Harris County, Texas, USA"]:::modern
+
+HAZEL["Hazel Opal McDaniel
+Wife of Charles Willard Inman"]:::spouse
+
+M1950["Michael Charles Inman Sr (1950–2022)
+B: Houston, Texas, USA
+D: Johnson City, Texas, USA"]:::modern
+
+DIANE["Diane Louise Engelbracht
+Wife of Michael Sr
+B: Louisiana, USA"]:::spouse
+
+M1970["Michael Charles Inman Jr (b.1970)
+B: Houston, Texas, USA"]:::modern
+
+COREY["Corey Wayne Inman (b.1993)
+B: San Antonio, Texas, USA"]:::modern
+
+AUDREY["Audrey Nicole Inman (b.2003)
+B: San Antonio, Texas, USA"]:::modern
+
+JACK2005["Jack Michael Inman (b.2005)
+B: San Antonio, Texas, USA"]:::modern
+
+%% ========= SPOUSES HORIZONTALLY TO THE LEFT =========
+
+CATH --- T1465
+ISA --- RB1584
+MARY --- J1864
+VERNA --- J1895
+HAZEL --- C1928
+DIANE --- M1950
+
+%% ========= CLEAN DIRECT PATERNAL LINE =========
+
+W1445 --> T1465 --> W1527 --> R1539 --> W1568 --> RB1584 --> W1613 --> EZ1727 --> E1750 --> E1777 --> E1816 --> J1864 --> J1895 --> C1928 --> M1950 --> M1970
+
+%% ========= CHILDREN OF MICHAEL JR =========
+
+M1970 --> COREY
+M1970 --> AUDREY
+M1970 --> JACK2005
+
+%% ========= CLASS ASSIGNMENTS =========
+
+class W1445,T1465,W1527,R1539,W1568,RB1584,W1613 england;
+class EZ1727 colonial;
+class E1750,E1777,E1816,J1864 frontier;
+class J1895,C1928,M1950,M1970,COREY,AUDREY,JACK2005 modern;
+class CATH,ISA,MARY,VERNA,HAZEL,DIANE spouse;</textarea>
 
     <div class="button-group">
         <button onclick="updateDiagram()" aria-label="Update the family tree diagram">
@@ -189,12 +441,138 @@ graph TD
 // Storage key for localStorage
 const STORAGE_KEY = 'inman_family_tree_code';
 
-// Default Mermaid code
+// Default Mermaid code - Complete Inman Family Tree
 const DEFAULT_CODE = `graph TD
-    A["Inman Lineage"] --> B["Willelmus Inman (b.1445)"]
-    B --> C["Thomas William Inman (1465–1564)"]
-    C --> D["William Inman (b.1527)"]
-    D --> E["...continue your full tree here"]`;
+
+%% ========= STYLES =========
+classDef england fill:#d9e8ff,stroke:#1d3f72,stroke-width:2px,color:#000;
+classDef colonial fill:#ffeccb,stroke:#8b5a00,stroke-width:2px,color:#000;
+classDef frontier fill:#def7d9,stroke:#2f6f2f,stroke-width:2px,color:#000;
+classDef modern fill:#ffe3f2,stroke:#8a004f,stroke-width:2px,color:#000;
+classDef spouse fill:#f7dde5,stroke:#8a2a4c,stroke-width:1.5px,color:#000,font-size:10px;
+
+%% ========= DIRECT ANCESTORS =========
+
+W1445["Willelmus (William) Inman (b.1445)
+B: England
+D: Unknown"]:::england
+
+T1465["Thomas William Inman (1465–1564)
+B: Lincolnshire, England
+D: Lincolnshire, England"]:::england
+
+CATH["Catherine Welton of York (d.1507)
+B: York, Yorkshire
+D: York, 1507"]:::spouse
+
+W1527["William Inman (b.1527)
+B: Yorkshire, England
+D: England (place unknown)"]:::england
+
+R1539["Robert Inman (1539–1568)
+B: Yorkshire, England
+D: Yorkshire, England"]:::england
+
+W1568["William Inman DD (1568–1614)
+B: Pateley Bridge, Yorkshire
+D: Yorkshire, England"]:::england
+
+RB1584["Robert 'Bold Robin' Inman (1584–1662)
+B: Fellbeck, Yorkshire
+D: Bowthwaite, Nidderdale, Yorkshire"]:::england
+
+ISA["Isabella Roberti Armytage
+B: Yorkshire
+D: Yorkshire"]:::spouse
+
+W1613["William Inman (b.1613 – ?)
+Immigrant to American Colonies
+B: Yorkshire, England
+D: American Colonies (exact place unknown)"]:::england
+
+EZ1727["Ezekiel 'John' Inman (c.1727–1791)
+B: VA/NC Frontier, Colonies
+D: Rockbridge County, Virginia, USA"]:::colonial
+
+E1750["Elisha 'Benjamin Elisha' Inman Sr (c.1750–1815)
+B: Bedford County, Virginia, USA
+D: Knox/Whitley County, Kentucky, USA"]:::frontier
+
+E1777["Elisha Inman Jr (1777–1851)
+B: Bedford County, Virginia, USA
+D: Whitley County, Kentucky, USA"]:::frontier
+
+E1816["Elijah Inman (1816–1874)
+B: Knox County, Kentucky, USA
+D: Whitley County, Kentucky, USA"]:::frontier
+
+J1864["Joseph Franklin Inman (1864–1952)
+B: Whitley County, Kentucky, USA
+D: Whitley County, Kentucky, USA"]:::frontier
+
+MARY["Mary 'Polly' Hamblin
+Wife of Joseph Franklin"]:::spouse
+
+J1895["Jackson Franklin 'Jack Frank' Inman Sr (1895–1971)
+B: Williamsburg, Whitley County, Kentucky, USA
+D: Houston, Harris County, Texas, USA"]:::modern
+
+VERNA["Verna Ruth Russell
+Wife of Jack Frank Inman Sr"]:::spouse
+
+C1928["Charles Willard Inman (1928–1955)
+B: Lawrence, Van Buren County, Michigan, USA
+D: Houston, Harris County, Texas, USA"]:::modern
+
+HAZEL["Hazel Opal McDaniel
+Wife of Charles Willard Inman"]:::spouse
+
+M1950["Michael Charles Inman Sr (1950–2022)
+B: Houston, Texas, USA
+D: Johnson City, Texas, USA"]:::modern
+
+DIANE["Diane Louise Engelbracht
+Wife of Michael Sr
+B: Louisiana, USA"]:::spouse
+
+M1970["Michael Charles Inman Jr (b.1970)
+B: Houston, Texas, USA"]:::modern
+
+COREY["Corey Wayne Inman (b.1993)
+B: San Antonio, Texas, USA"]:::modern
+
+AUDREY["Audrey Nicole Inman (b.2003)
+B: San Antonio, Texas, USA"]:::modern
+
+JACK2005["Jack Michael Inman (b.2005)
+B: San Antonio, Texas, USA"]:::modern
+
+%% ========= SPOUSES HORIZONTALLY TO THE LEFT =========
+
+CATH --- T1465
+ISA --- RB1584
+MARY --- J1864
+VERNA --- J1895
+HAZEL --- C1928
+DIANE --- M1950
+
+%% ========= CLEAN DIRECT PATERNAL LINE =========
+
+W1445 --> T1465 --> W1527 --> R1539 --> W1568 --> RB1584 --> W1613 --> EZ1727 --> E1750 --> E1777 --> E1816 --> J1864 --> J1895 --> C1928 --> M1950 --> M1970
+
+%% ========= CHILDREN OF MICHAEL JR =========
+
+M1970 --> COREY
+M1970 --> AUDREY
+M1970 --> JACK2005
+
+%% ========= CLASS ASSIGNMENTS =========
+
+class W1445,T1465,W1527,R1539,W1568,RB1584,W1613 england;
+class EZ1727 colonial;
+class E1750,E1777,E1816,J1864 frontier;
+class J1895,C1928,M1950,M1970,COREY,AUDREY,JACK2005 modern;
+class CATH,ISA,MARY,VERNA,HAZEL,DIANE spouse;`;
 
 // Load saved code on page load
 window.addEventListener('DOMContentLoaded', function() {
